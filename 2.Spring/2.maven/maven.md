@@ -3,8 +3,7 @@
 - o Maven tem como uma de suas responsabilidades gerir dependências, plugins, repositórios
 
 - os pacotes com as dependências ficam armazenadas na pasta ~/.m2/repository/
-
-- As mesmas dependências podem ser reutilizadas em outros projetos
+    - As mesmas dependências podem ser reutilizadas em outros projetos
 
 ### Gerência:
 
@@ -88,4 +87,4 @@ Elas serão compatíveis com essa versão Spring específica(3.4.0)
 ```
 
 Quando temos alguma incompatibilidade entre versões de bibliotecas compartilhadas em uma feramente e o Spring, utilizamos a tag **exclusions**
-<img src='./2.maven/exclusion.png'>
+<img src='./exclusion.png'>
