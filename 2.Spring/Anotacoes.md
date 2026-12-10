@@ -1,4 +1,4 @@
-## Class Principal (App.java ou demais)
+## Class Principal (App.java)
 
 ```java
 import org.springframework.boot.SpringApplication;
@@ -11,19 +11,11 @@ public class App {
         SpringApplication.run(App.class, args);
     }
 }
-
 ```
 
----
 
 <br>
 
-```java
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-@SpringBootApplication
-```
 
 ### Anotação '@SpringBootApplication'
 
@@ -33,9 +25,9 @@ Ponto de entrada de uma aplicação Spring Boot:
 
 Ela é uma meta-anotação (uma anotação composta que combina várias outras em uma só).
 
-Suas três peças fundamentais são:
+Suas três anotações fundamentais são:
 
-- @Configuration: Sinaliza que a classe logo abaixo da anotação define configurações do Spring e pode registrar novos beans.
+- @SpringBootConfiguration: Sinaliza que a classe logo abaixo da anotação define configurações do Spring e pode registrar novos beans.
 
 - @EnableAutoConfiguration: Ativa a "mágica" do Spring Boot. Com base nas dependências encontradas no seu pom.xml (ex: Tomcat embutido, Jackson), o Spring configura automaticamente o ambiente web, portas, conversores JSON, etc. (Habilita configurações Spring automaticamente)
 
@@ -52,7 +44,6 @@ public class App {
         SpringApplication.run(App.class, args);
     }
 }
-
 ```
 
 ### SpringApplication.run(App.class, args)
@@ -62,22 +53,8 @@ public class App {
 Inicializa o projeto no contexto de uma Aplicação Spring para a class App:
 
 - Configura autom. os componentes Spring necessários, com bases nas dependências selecionadas para o projeto e, caso necessário, sobe um servidor virtual escolhido(padrão - Tomcat):
-    - Detecta controllers, serviços, repositórios e qquer Beans necessários para rodar a aplicação;
-    - Quando executado, o código prepara o app para receber requisições ou realizar tarefas dependendo do projeto ou dependências configuradas
-
-```java
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-@SpringBootApplication
-public class App {
-
-	public static void main(String[] args) {
-        SpringApplication.run(App.class, args);
-    }
-}
-
-```
+  - Detecta controllers, serviços, repositórios e qquer Beans necessários para rodar a aplicação;
+  - Quando executado, o código prepara o app para receber requisições ou realizar tarefas dependendo do projeto ou dependências configuradas
 
 ### O que ocorre quando o método é executado:
 
@@ -86,14 +63,12 @@ public class App {
 2. Ativação da Varredura (@ComponentScan): A anotação @SpringBootApplication contém embutida a instrução de escanear o pacote raiz (start) e todas as subpastas (start.controllers, start.model).
 
 3. Leitura via Reflection (Reflexão Computacional):
-
 - O Java tem um recurso nativo chamado Reflection API, que permite que um programa analise a si mesmo em tempo de execução.
 - O Spring percorre os arquivos compilados (.class) e pergunta à JVM: "Essa classe GreetingController possui a anotação @RestController nela?".  
   Se a resposta for sim, o Spring executa uma série de ações automáticas:
-    - Ele chama internamente new GreetingController() (instancia o objeto).
-    - Guarda essa instância no depósito central (registra como um Bean gerenciado).
-    - Examina os métodos internos. Ao ver @RequestMapping("/greeting"), ele cadastra a rota /greeting no DispatcherServlet para que, sempre que chegar uma chamada na porta 8080, o método greeting() seja invocado.
-
+  - Ele chama internamente new GreetingController() (instancia o objeto).
+  - Guarda essa instância no depósito central (registra como um Bean gerenciado).
+  - Examina os métodos internos. Ao ver @RequestMapping("/greeting"), ele cadastra a rota /greeting no DispatcherServlet para que, sempre que chegar uma chamada na porta 8080, o método greeting() seja invocado.
 4. Subida do Servidor (Tomcat): O Spring inicializa a porta de rede 8080 para começar a escutar as requisições HTTP locais.
 
 Se você apagar a anotação @RestController de cima da classe GreetingController, o Spring simplesmente passa direto por ela durante a varredura, nenhuma rota é registrada e, ao tentar acessar /greeting no navegador, você receberá um erro 404 Not Found.
@@ -148,9 +123,9 @@ No código:
 Captura parâmetros de consulta (Query Params) transmitidos na URL após o símbolo ?.
 
 - @RequestParam(value = "name", defaultValue = "World") String name
-    - value = "name": Diz ao Spring para procurar por ?name=... na requisição.
-      Se você acessar http://localhost:8080/greeting?name=Andre, a variável name receberá "Andre".
-    - defaultValue = "World": Se o cliente acessar apenas /greeting sem passar parâmetro, o Spring assume "World" como valor padrão em vez de deixar nulo ou retornar erro 400 (Bad Request).
+  - value = "name": Diz ao Spring para procurar por ?name=... na requisição.
+    Se você acessar http://localhost:8080/greeting?name=Andre, a variável name receberá "Andre".
+  - defaultValue = "World": Se o cliente acessar apenas /greeting sem passar parâmetro, o Spring assume "World" como valor padrão em vez de deixar nulo ou retornar erro 400 (Bad Request).
 
 ---
 
@@ -166,6 +141,8 @@ Ciclo de vida: O Spring cria o Bean quando a aplicação sobe, injeta as depend�
 ### Objeto `AtomicLong` no Spring
 
 ---
+
+Tipo **long**: é um tipo de dado primitivo usado para armazenar números inteiros grandes de 64 bits com sinal. Ele suporta valores de -9.223.372.036.854.775.808 (-2⁶³) até 9.223.372.036.854.775.807 (2⁶³-1), tendo um alcance maior que o int (32 bits).
 
 - **O que é:** Classe do pacote `java.util.concurrent.atomic` que armazena um valor `long` manipulável de forma atômica e segura para concorrência (_Thread-Safe_).
 - **Por que é necessário no Controller:** Controllers do Spring são **Singletons** e o servidor web é **Multithread**. Múltiplas requisições acessam a mesma variável simultaneamente.
